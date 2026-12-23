@@ -59,6 +59,7 @@ export function textContent(node) {
 }
 
 export function outerHTML(node) {
+  if (node.nodeName === '#raw') return node.source;
   return isText(node) ? escapeText(node.value) : serializeOuter(node);
 }
 
@@ -120,8 +121,11 @@ function nodeToAstro(n) {
   if (isText(n)) {
     const p = n.parentNode;
     if (p && isElement(p) && RAW_TEXT.has(p.tagName)) return n.value;
-    // parse5 keeps <noscript> contents as text; it is markup and is written back as such.
-    if (p && isElement(p) && p.tagName === 'noscript') return n.value.replace(/\{/g, '&#123;').replace(/\}/g, '&#125;');
+    // parse5 keeps <noscript> contents as text; it is markup and is written back
+    // as-is (a <style> in it would show &#123; if its braces were escaped).
+    if (p && isElement(p) && p.tagName === 'noscript') {
+      return /[{}]/.test(n.value) ? `<Fragment set:html={${JSON.stringify(n.value)}} />` : n.value;
+    }
     return escapeAstroText(n.value);
   }
   if (isComment(n) || n.nodeName === '#documentType') return '';
@@ -180,4 +184,18 @@ export function applyReplacements(doc, rules = []) {
     }
     parent.childNodes = next;
   }
+}
+
+/**
+ * Applies `rewriteAttr(name, value)` to every attribute in an HTML string,
+ * and `rewriteText` to <script>/<style> text, and serializes it back. For
+ * markup parse5 keeps as text, such as <noscript> contents.
+ */
+export function rewriteMarkup(html, rewriteAttr, rewriteText) {
+  const frag = parseFragment(html);
+  for (const n of walk(frag)) {
+    if (isElement(n)) for (const a of n.attrs) a.value = rewriteAttr(a.name, a.value);
+    if (isText(n) && n.parentNode && ['script', 'style'].includes(n.parentNode.tagName)) n.value = rewriteText(n.value);
+  }
+  return serialize(frag);
 }

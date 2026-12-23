@@ -76,7 +76,10 @@ export function align(copies, holes = [], ctx = { path: [] }) {
       el.childNodes = first.childNodes;
     } else {
       const h = addHole(holes, 'html', vals, { ...childCtx, richtext: true });
-      el.childNodes = [rawNode(`<Fragment set:html={${h.ref}} />`)];
+      // Astro leaves the contents of an inline <script>/<style> alone, so an
+      // expression there would be printed as is: set the contents instead.
+      if (first.tagName === 'script' || first.tagName === 'style') el.attrs.push({ name: 'set:html', expr: h.ref });
+      else el.childNodes = [rawNode(`<Fragment set:html={${h.ref}} />`)];
     }
     return el;
   }
@@ -116,8 +119,10 @@ export function align(copies, holes = [], ctx = { path: [] }) {
 
 function addHole(holes, kind, values, ctx) {
   // The same value in several places (title, og:title, the heading) is one field.
+  // Class lists are not shared: one that carries w-dyn-bind-empty is worked
+  // out from its own element's field, which differs from element to element.
   const key = JSON.stringify(values);
-  const existing = holes.find((h) => h.key === key && (h.kind === kind || (h.kind !== 'html') === (kind !== 'html')));
+  const existing = ctx.attr !== 'class' && holes.find((h) => h.key === key && h.contexts[0].attr !== 'class' && (h.kind === kind || (h.kind !== 'html') === (kind !== 'html')));
   if (existing) {
     existing.contexts.push(ctx);
     return existing;

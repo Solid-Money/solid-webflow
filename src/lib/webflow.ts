@@ -12,7 +12,7 @@ const files = import.meta.glob<Item>('../content/*/*.json', { eager: true, impor
 
 export function collection(name: string, opts: { limit?: number; slugs?: string[] } = {}): Item[] {
   let items = Object.entries(files)
-    .filter(([path]) => path.split('/').at(-2) === name)
+    .filter(([path]) => path.split('/').slice(-2)[0] === name)
     .map(([, item]) => item)
     .filter((item) => !item.draft)
     .sort((a, b) => a.order - b.order);
@@ -32,7 +32,8 @@ export function isEmpty(value: unknown) {
 
 /** Webflow marks links to the page being viewed with w--current. */
 export function currentMatcher(pathname: string) {
-  const here = pathname.replace(/\/$/, '') || '/';
+  // With build.format 'file' a static build sees /page.html as the pathname.
+  const here = pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
   return (href: string) => {
     if (!href || href.startsWith('#') || /^[a-z]+:/i.test(href)) return false;
     const target = href.split(/[?#]/)[0].replace(/\/$/, '') || '/';

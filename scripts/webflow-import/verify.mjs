@@ -14,30 +14,39 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { createAssetStore } from './lib/assets.mjs';
-import { applyReplacements, isElement, isText, parse } from './lib/html.mjs';
+import { joinPaginatedLists } from './lib/pagination.mjs';
+import { applyReplacements, isElement, isText, parse, rewriteMarkup } from './lib/html.mjs';
 
 const args = process.argv.slice(2);
 const configPath = resolve(args.includes('--config') ? args[args.indexOf('--config') + 1] : 'webflow-import.config.mjs');
 const config = (await import(pathToFileURL(configPath))).default;
 const root = dirname(configPath);
 const origin = config.origin.replace(/\/$/, '');
-const assets = createAssetStore({ fetcher: null, publicDir: '/dev/null', prefixes: config.prefixes || {} });
+const assets = createAssetStore({ fetcher: null, publicDir: '/dev/null', prefixes: config.prefixes || {}, mirror: config.mirror || {} });
 
 const cacheFile = (url) => join(root, '.webflow-cache', createHash('sha256').update(url).digest('hex').slice(0, 32));
 
 const IGNORE_ATTRS = new Set(['data-wf-domain', 'integrity']);
+const LIST_ATTRS = new Set(['srcset', 'imagesrcset', 'style', 'sizes']);
+const rewriteAttr = (name, value) => (LIST_ATTRS.has(name) ? assets.rewrite(value) : assets.rewriteUrlValue(value));
 
 function lines(node, out = [], depth = 0) {
   for (const c of node.childNodes || []) {
     if (isText(c)) {
-      const raw = ['script', 'style'].includes(node.tagName) ? assets.rewrite(c.value) : c.value;
+      // <noscript> contents are markup kept as text; compare them as parsed markup
+      // ("<img />" and "<img>" are the same).
+      const raw = ['script', 'style'].includes(node.tagName)
+        ? assets.rewrite(c.value)
+        : node.tagName === 'noscript'
+          ? rewriteMarkup(c.value, rewriteAttr, assets.rewrite)
+          : c.value;
       const t = raw.replace(/\s+/g, ' ').trim();
       if (t) out.push(`${'  '.repeat(depth)}"${t.slice(0, 200)}${t.length > 200 ? `…[${t.length}]` : ''}"`);
     } else if (isElement(c)) {
       if (c.tagName === 'meta' && c.attrs.some((a) => a.name === 'name' && a.value === 'generator')) continue;
       const attrs = c.attrs
         .filter((a) => !IGNORE_ATTRS.has(a.name))
-        .map((a) => `${a.name}="${assets.rewrite(a.value).replace(/\s+/g, ' ').trim()}"`)
+        .map((a) => `${a.name}="${rewriteAttr(a.name, a.value).replace(/\s+/g, ' ').trim()}"`)
         .sort()
         .join(' ');
       out.push(`${'  '.repeat(depth)}<${c.tagName}${attrs ? ` ${attrs}` : ''}>`);
@@ -68,6 +77,7 @@ for (const route of routes) {
   }
   const built = await readFile(join(root, 'dist', route === '/' ? 'index.html' : `${route.slice(1)}.html`), 'utf8');
   const liveDoc = parse(live);
+  await joinPaginatedLists(liveDoc, origin + route, (url) => readFile(cacheFile(url), 'utf8'));
   applyReplacements(liveDoc, config.replace);
   const a = lines(liveDoc);
   const b = lines(parse(built));

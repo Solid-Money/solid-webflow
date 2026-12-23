@@ -27,7 +27,7 @@ function hostPattern(hosts) {
   const path = `(?:(?!,https?:)[^\\s"'<>\\\\])*`;
   return {
     // In CSS an unquoted url(...) ends at the first ")" and a quoted one at its quote.
-    cssUrl: new RegExp(`url\\(\\s*(?:(["'])(?:https?:)?//(${alt})(/[^"']*)\\1|(?:https?:)?//(${alt})(/[^()\\s"']*))\\s*\\)`, 'g'),
+    cssUrl: new RegExp(`url\\(\\s*(?:(["'])(?:https?:)?//(${alt})(/[^"']*)\\1|(?:https?:)?//(${alt})(/(?:\\\\.|[^()\\s"'\\\\])*))\\s*\\)`, 'g'),
     plain: new RegExp(`(?:https?:)?//(${alt})(/${path})`, 'g'),
     escaped: new RegExp(`(?:https?:)?\\\\/\\\\/(${alt})((?:\\\\/(?:(?!,https?:)[^\\s"'<>\\\\])*)+)`, 'g'),
   };
@@ -46,7 +46,13 @@ function balance(path) {
   return [path.slice(0, end), path.slice(end)];
 }
 
-export function createAssetStore({ fetcher, publicDir, hosts = WEBFLOW_HOSTS, prefixes = {} }) {
+/**
+ * `mirror` maps other hosts to local folders ({ 'cdn.example.com': '/vendor/x' }):
+ * files referenced from them are downloaded and served from that folder, the
+ * same way as Webflow's own CDN files.
+ */
+export function createAssetStore({ fetcher, publicDir, hosts: baseHosts = WEBFLOW_HOSTS, prefixes = {}, mirror = {} }) {
+  const hosts = [...baseHosts, ...Object.keys(mirror)];
   const pattern = hostPattern(hosts);
   const queued = new Map(); // remote URL -> local URL
   const done = new Set();
@@ -69,7 +75,7 @@ export function createAssetStore({ fetcher, publicDir, hosts = WEBFLOW_HOSTS, pr
       const clean = (x) => x.normalize('NFKD').replace(/[^A-Za-z0-9_.-]+/g, '-').replace(/-{2,}/g, '-');
       return clean(stem).replace(/^-|-$/g, '') + clean(ext);
     });
-    const base = host === 'd3e54v103j8qbb.cloudfront.net' ? '/wf/_cf' : '/wf';
+    const base = mirror[host] ? mirror[host].replace(/\/$/, '') : host === 'd3e54v103j8qbb.cloudfront.net' ? '/wf/_cf' : '/wf';
     return base + segments.join('/');
   }
 
@@ -105,8 +111,9 @@ export function createAssetStore({ fetcher, publicDir, hosts = WEBFLOW_HOSTS, pr
   /** Rewrites asset URLs (and configured prefixes) in any text. */
   function rewrite(text) {
     if (!text) return text;
+    // In an unquoted url() parentheses and spaces are written escaped: "\(".
     let out = text.replace(pattern.cssUrl, (m, q, qHost, qPath, host, path) =>
-      q ? `url(${q}${track(qHost, qPath)}${q})` : `url(${track(host, path)})`,
+      q ? `url(${q}${track(qHost, qPath)}${q})` : `url(${track(host, path.replace(/\\(.)/g, '$1'))})`,
     );
     out = out.replace(pattern.plain, (m, host, raw) => {
       const [path, rest] = balance(raw);
@@ -167,5 +174,23 @@ export function createAssetStore({ fetcher, publicDir, hosts = WEBFLOW_HOSTS, pr
     return { count: done.size - failed.size, failed };
   }
 
-  return { rewrite, flush, failed };
+  /**
+   * For an attribute whose whole value is one URL, or URLs joined by commas
+   * (Webflow's data-video-urls): such URLs can hold raw spaces
+   * ("…_How To Subscribe-poster.jpg"), which rewrite() would cut short.
+   */
+  const fullUrl = new RegExp(`^(?:https?:)?//(${hosts.map((h) => h.replace(/\./g, '\\.')).join('|')})(/.*)$`);
+  function rewriteUrlValue(value) {
+    if (!value || !/^(?:https?:)?\/\//.test(value.trim())) return rewrite(value);
+    const parts = value.trim().split(/,(?=\s*(?:https?:)?\/\/)/);
+    if (!parts.every((part) => fullUrl.test(part.trim()))) return rewrite(value);
+    return parts
+      .map((part) => {
+        const [, host, path] = part.trim().match(fullUrl);
+        return track(host, path);
+      })
+      .join(',');
+  }
+
+  return { rewrite, rewriteUrlValue, flush, failed };
 }
