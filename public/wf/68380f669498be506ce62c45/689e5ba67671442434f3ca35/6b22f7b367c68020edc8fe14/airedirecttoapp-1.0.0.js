@@ -1,0 +1,1 @@
+(function(){try{document.documentElement.style.visibility='hidden';window.location.replace('https://app.solid.xyz/ai'+window.location.search+window.location.hash);}catch(e){document.documentElement.style.visibility='';}})();

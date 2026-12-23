@@ -1,0 +1,1 @@
+document.addEventListener('click',function(e){var link=e.target.closest('a[href*="app.solid.xyz/rewards/ai-api"]');if(link&&typeof gtag==='function'){gtag('event','conversion',{'send_to':'AW-694086307/wBbSCMXW5cIdEKPV-8oC'});}});

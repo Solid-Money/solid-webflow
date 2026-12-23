@@ -1,0 +1,10 @@
+window.AIFT.free=function(ms){var A=window.AIFT,el=A.el,C="minmax(260px,2fr) minmax(0,1.1fr) minmax(0,1fr) minmax(200px,1.2fr)";
+var w=el("div","ai-table-wrap"),t=el("div","ai-table ai-ftable");t.setAttribute("role","table");t.setAttribute("aria-label","Free models");t.style.setProperty("--ai-cols",C);
+var h=el("div","ai-thead");h.setAttribute("role","row");h.style.gridTemplateColumns=C;
+[["","Model"],["ai-th-r","Made by"],["ai-th-r","Sellers","serving it on AntSeed"],["ai-th-r ai-th-band","Price","per 1M tokens"]].forEach(function(x){var d=el("div","ai-th "+x[0]);d.setAttribute("role","columnheader");d.append(el("span",null,x[1]));x[2]&&d.append(el("span","ai-th-note",x[2]));h.append(d)});
+var b=el("div");ms.forEach(function(m){var r=el("div","ai-tr");r.setAttribute("role","row");var c=function(k,n){var d=el("div","ai-td "+k);d.setAttribute("role","cell");d.append(n);return d};
+var lg=el("span","ai-row-logo");if(m.logoUrl){var im=el("img");im.src=m.logoUrl;im.alt="";lg.append(im)}var me=el("div","ai-row-meta");me.append(el("span","ai-row-name",A.N[m.id]||m.name),el("span","ai-row-id",m.id));var md=el("div");md.style.cssText="display:flex;gap:14px;align-items:center";md.append(lg,me);
+var s=A.S[m.id]||1,dt=el("span","ai-dots");for(var i=1;i<=3;i++){var o=el("b");i<=s&&(o.className="on");dt.append(o)}var sl=el("span");sl.style.cssText="display:flex;align-items:center";sl.append(dt,s+" seller"+(s>1?"s":""));
+var pz=el("span");pz.style.cssText="display:flex;gap:10px;align-items:center";pz.append(el("span","ai-free","FREE"),el("span",null,"$0 in · $0 out"));
+r.append(c("ai-td-model",md),c("",A.mk(m)),c("",sl),c("ai-td-after",pz));b.append(r)});
+t.append(h,b);w.append(t);return w};

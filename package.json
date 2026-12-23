@@ -1,7 +1,7 @@
 {
   "name": "@fuseio/solid-webflow",
   "version": "0.0.1",
-  "description": "Custom code of Solid Webflow website.",
+  "description": "solid.xyz marketing site (Astro), imported from Webflow, plus its custom scripts and styles.",
   "homepage": "https://github.com/fuseio/solid-webflow#readme",
   "license": "ISC",
   "keywords": [],
@@ -17,14 +17,11 @@
     "url": "https://github.com/fuseio/solid-webflow/issues"
   },
   "type": "module",
-  "main": "src/index.ts",
-  "module": "src/index.ts",
-  "files": [
-    "dist"
-  ],
   "scripts": {
-    "dev": "cross-env NODE_ENV=development node ./bin/build.js",
-    "build": "cross-env NODE_ENV=production node ./bin/build.js",
+    "dev": "cross-env NODE_ENV=development node ./bin/build.js & astro dev",
+    "build": "cross-env NODE_ENV=production node ./bin/build.js && astro build",
+    "preview": "astro preview",
+    "import:webflow": "node scripts/webflow-import/index.mjs",
     "lint": "eslint ./src && prettier --check ./src",
     "lint:fix": "eslint ./src --fix",
     "check": "tsc --noEmit",
@@ -47,6 +44,7 @@
     "eslint-config-prettier": "^10.0.1",
     "eslint-plugin-prettier": "^5.2.3",
     "eslint-plugin-simple-import-sort": "^12.1.1",
+    "parse5": "8.1.1",
     "prettier": "^3.4.2",
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.23.0"
@@ -55,6 +53,7 @@
     "@braintree/browser-detection": "^2.1.1",
     "@finsweet/ts-utils": "^0.40.0",
     "@tsparticles/confetti": "^3.8.1",
+    "astro": "7.5.3",
     "gsap": "^3.13.0",
     "qrcode-generator": "2.0.4",
     "swiper": "^14.0.6",

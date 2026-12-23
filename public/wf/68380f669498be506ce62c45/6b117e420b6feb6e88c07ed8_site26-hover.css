@@ -1,0 +1,92 @@
+/* ---------- hover kit: buttons, links, cards. Loaded last on every page. ----------
+   Lift and press use the `translate` and `scale` properties, so they never fight the
+   `transform` used by the scroll and hero entrance animations. */
+:root{--hz:cubic-bezier(.2,.8,.2,1)}
+
+/* shared motion */
+.b,.btn,.st a,.rstores a,.stores a,.s26m-f a,.s26m-x{transition:translate .35s var(--hz),scale .2s var(--hz),background-color .3s ease,box-shadow .35s ease,color .3s ease}
+.rise.b,.rise.btn{transition:opacity .6s ease,transform .9s var(--hz),filter .8s ease,translate .35s var(--hz),scale .2s var(--hz),background-color .3s ease,box-shadow .35s ease,color .3s ease;transition-delay:calc(var(--n,0)*.1s),calc(var(--n,0)*.1s),calc(var(--n,0)*.1s),0s,0s,0s,0s,0s}
+.hero .copy>.b{transition:opacity .7s ease var(--hd,0s),transform .9s var(--hz) var(--hd,0s),translate .35s var(--hz),scale .2s var(--hz),background-color .3s ease,box-shadow .35s ease,color .3s ease}
+.hero .copy>.wait{transition:opacity .7s ease var(--hd,0s),transform .9s var(--hz) var(--hd,0s),box-shadow .25s ease}
+.hero .copy>:nth-child(2){--hd:.08s}.hero .copy>:nth-child(3){--hd:.18s}.hero .copy>:nth-child(4){--hd:.24s}
+.stores a:hover,.b:hover{transform:none}
+
+/* icons inside buttons */
+.btn svg,.st a svg,.rstores a svg,.stores a svg,.s26m-f a svg,.drop .app svg,.s26m-x svg{transition:translate .35s var(--hz),scale .35s var(--hz),rotate .35s var(--hz),fill .3s ease}
+
+/* menu, footer and text links */
+.top .logo,.foot .logo{transition:opacity .25s ease}
+.drop .it b,.drop .app .ar{display:inline-block;transition:translate .3s var(--hz)}
+.drop .it span{transition:color .25s ease}
+.drop .app{transition:color .25s ease}
+.drop .app .ar{margin-left:calc(-6*var(--s))}
+.foot .cols a.l{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:color .25s ease,background-size .35s var(--hz)}
+.foot .soc svg{transition:opacity .25s ease,translate .3s var(--hz)}
+.sgrid p a,.faq details p a,.qa .a a{transition:color .25s ease,text-decoration-color .25s ease}
+
+/* FAQ rows */
+.faq summary{transition:color .25s ease}
+.faq summary::after{transition:transform .3s ease,rotate .35s var(--hz),color .25s ease}
+.qa button i{transition:rotate .35s var(--hz),opacity .25s ease}
+.qa button i::before,.qa button i::after{transition:transform .35s var(--hz),background-color .25s ease}
+
+/* form fields */
+.field input,.field select{transition:box-shadow .2s ease,background-color .2s ease}
+
+@media (hover:hover) and (pointer:fine){
+  /* light pills: turn into dark see-through glass with white text */
+  .b:not(.o):not(.g):hover,.btn:not(.ghost):not(.line):hover,.stores a:hover{background-color:rgba(10,10,10,.55);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .stores a:hover .ic,.stores .btn:hover svg{fill:#fff}
+  /* outline pills: dark see-through fill, border turns white */
+  .b.o:hover,.btn.line:hover,.b.g:hover{background-color:rgba(0,0,0,.38);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
+  /* glass pill */
+  .btn.ghost:hover{background-color:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+  /* dark store buttons */
+  .foot .st a:hover,.rstores a:hover{background-color:#343434;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  .s26m-f a:hover{background-color:#3A3A3A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  .btn:hover svg,.st a:hover svg,.rstores a:hover svg,.stores a:hover svg,.s26m-f a:hover svg{scale:1.08}
+  /* popup close */
+  .s26m-x:hover svg{rotate:90deg}
+  /* menu */
+  .top .logo:hover,.foot .logo:hover{opacity:.72}
+  .drop .list a.it:hover b{translate:calc(4*var(--s)) 0}
+  .drop .list a.it:hover span{color:rgba(250,246,240,.8)}
+  .drop .app:hover{color:#fff}
+  .drop .app:hover .ar{translate:calc(5*var(--s)) 0}
+  /* footer */
+  .foot .cols a.l:hover{background-size:100% 1px}
+  .foot .soc a:hover svg{opacity:.7}
+  /* text links inside copy */
+  .sgrid p a:hover,.faq details p a:hover,.qa .a a:hover{color:var(--paper);text-decoration-color:currentColor}
+  /* FAQ rows: the plus turns and lights up */
+  .faq summary:hover{color:#fff}
+  .faq summary:hover::after{color:var(--paper)}
+  .faq details:not([open]) summary:hover::after{rotate:90deg}
+  .qa button:hover i{opacity:1}
+  .qa button:hover i::before,.qa button:hover i::after{background-color:var(--paper)}
+  .qa:not(.open) button:hover i{rotate:90deg}
+  /* form fields */
+  .field input:hover:not(:focus),.field select:hover:not(:focus){box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);background-color:rgba(255,255,255,.065)}
+  .wait:hover:not(:focus-within){box-shadow:inset 0 0 0 1px rgba(255,255,255,.36)}
+}
+/* home phone store buttons are glass, not light */
+@media (hover:hover) and (pointer:fine) and (max-width:899px){
+  .tx2 .stores .btn:hover{background-color:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+}
+
+/* press */
+.b:active,.btn:active,.st a:active,.rstores a:active,.stores a:active,.s26m-f a:active{scale:.97}
+.s26m-x:active,.burger:active,.sheet .x:active{scale:.9}
+.burger,.sheet .x{transition:scale .2s var(--hz)}
+.sheet a.it,.sheet a.big{transition:opacity .2s ease}
+.sheet a.it:active,.sheet a.big:active{opacity:.6}
+a.tier:active,a.part:active{scale:.99}
+a.tier,a.part{transition-property:transform,box-shadow,scale,opacity,filter;transition-duration:.35s,.35s,.2s,.6s,.8s;transition-timing-function:var(--hz),ease,var(--hz),ease,ease}
+
+/* keyboard focus */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.qa button:focus-visible,.faq summary:focus-visible{outline-offset:-2px;border-radius:8px}
+
+@media (prefers-reduced-motion:reduce){
+  .b,.btn,.st a,.rstores a,.stores a,.s26m-f a,.s26m-x,.drop .it b,.drop .app .ar,.drop .app svg,.foot .soc svg,.btn svg,.st a svg,.s26m-f a svg{translate:none!important;scale:none!important;rotate:none!important}
+  }
