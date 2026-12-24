@@ -1,0 +1,7 @@
+window.AIFT={
+O:["glm-4.7-flash","glm-4-flash-250414","glm-4.6v-flash","glm-4.1v-thinking-flash","openai/gpt-oss-120b","deepseek-v4.1-flash-free","deepseek-v4-flash","mimo-v2.6-flash","qwen/qwen-2.5-7b-instruct","Qwen/Qwen3-8B","Qwen/Qwen3.5-4B","mistral-small-3-2-24b-instruct"],
+S:{"glm-4.7-flash":2,"glm-4-flash-250414":1,"glm-4.6v-flash":1,"glm-4.1v-thinking-flash":1,"openai/gpt-oss-120b":2,"deepseek-v4.1-flash-free":1,"deepseek-v4-flash":3,"mimo-v2.6-flash":2,"qwen/qwen-2.5-7b-instruct":2,"Qwen/Qwen3-8B":1,"Qwen/Qwen3.5-4B":1,"mistral-small-3-2-24b-instruct":1},
+N:{"glm-4.6v-flash":"GLM 4.6V Flash","glm-4.1v-thinking-flash":"GLM 4.1V Thinking Flash","mimo-v2.6-flash":"MiMo V2.6 Flash","qwen/qwen-2.5-7b-instruct":"Qwen 2.5 7B Instruct","Qwen/Qwen3-8B":"Qwen3 8B","Qwen/Qwen3.5-4B":"Qwen3.5 4B","mistral-small-3-2-24b-instruct":"Mistral Small 3.2 24B Instruct"},
+mk:function(m){if(m.provider)return m.provider.replace(/ \(.*\)/,"");var i=m.id.toLowerCase();return /glm/.test(i)?"Zhipu AI":/gpt|openai/.test(i)?"OpenAI":/deepseek/.test(i)?"DeepSeek":/mimo/.test(i)?"Xiaomi":/qwen/.test(i)?"Alibaba":/mistral/.test(i)?"Mistral AI":"Other"},
+el:function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+};

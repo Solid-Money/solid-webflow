@@ -1,3 +1,4 @@
+import { initBusinessWaitlist } from '@utils/business-waitlist';
 import { BASE_URL, isProduction, safeExecute } from '@utils/helpers';
 
 /**
@@ -38,3 +39,6 @@ window.Webflow ||= [];
 window.Webflow.push(() => {
   safeExecute(normalizeAppLinks);
 });
+
+// Before webflow.js binds its own form handler.
+safeExecute(initBusinessWaitlist);

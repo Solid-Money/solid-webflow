@@ -1,0 +1,25 @@
+{
+    "applinks": {
+        "apps": [],
+        "details": [
+            {
+                "appID": "QC9255BHMY.xyz.solid.ios",
+                "paths": [
+                    "*"
+                ]
+            },
+            {
+                "appID": "67UG7X46Z8.app.solid.xyz",
+                "paths": [
+                    "*"
+                ]
+            }
+        ]
+    },
+    "webcredentials": {
+        "apps": [
+            "QC9255BHMY.xyz.solid.ios",
+            "67UG7X46Z8.app.solid.xyz"
+        ]
+    }
+}
