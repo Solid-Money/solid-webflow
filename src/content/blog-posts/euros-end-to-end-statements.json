@@ -1,10 +1,10 @@
 {
   "slug": "euros-end-to-end-statements",
-  "order": 12,
+  "order": 13,
   "title": "Euros End to End & statements",
   "summary": "Week seven of the shipping log, two weeks in one. Euros now earn, arrive by IBAN and spend by card, and statements are open to everyone.",
   "mainImage": "/wf/68f4aac4b705f76f177e5f31/6ae6f194091c8a512c4efcb5_weekly-update.jpg",
-  "ogUrl": "https://www.solid.xyz/euros-end-to-end-statements",
+  "ogUrl": "https://www.solid.xyz/post/euros-end-to-end-statements",
   "date": "Nov 1, 2026",
   "mainImageAlt": "",
   "mainImageSizes": "100vw",

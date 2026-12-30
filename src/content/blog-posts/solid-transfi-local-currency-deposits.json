@@ -1,10 +1,10 @@
 {
   "slug": "solid-transfi-local-currency-deposits",
-  "order": 26,
+  "order": 27,
   "title": "Solid x TransFi: fund your account straight from your local bank",
   "summary": "Deposit your local currency into Solid from your local bank or mobile money wallet.",
   "mainImage": "/wf/68f4aac4b705f76f177e5f31/6a9aa3b5ced4ea57fe7f97f9_Fuse.io-Local-Currency.png",
-  "ogUrl": "https://www.solid.xyz/solid-transfi-local-currency-deposits",
+  "ogUrl": "https://www.solid.xyz/post/solid-transfi-local-currency-deposits",
   "date": "Sep 7, 2026",
   "mainImageAlt": "",
   "mainImageSizes": "100vw",

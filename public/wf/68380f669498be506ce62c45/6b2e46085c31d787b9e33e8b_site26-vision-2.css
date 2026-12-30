@@ -1,0 +1,47 @@
+/* ---------- Vision page ---------- */
+.b{min-height:50px;font-size:max(16px,calc(18*var(--s)))}.top .b{min-height:0}
+#world{position:relative}
+.sky{position:absolute;inset:0;z-index:0}
+#sky{position:sticky;top:0;display:block;width:100%;height:100vh;height:100svh;background:#010101}
+#world>section{position:relative;z-index:1}
+.story{height:720vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.cap{position:absolute;z-index:1;inset:0;padding:clamp(92px,15vh,170px) 22px 0;opacity:0;pointer-events:none;transform:translateY(var(--y,0))}
+.cap.on{opacity:1}.cap a{pointer-events:auto}
+.cap>div{display:grid;justify-items:center;text-align:center}
+.cap h1,.cap h2{font-weight:300;letter-spacing:-.05em;line-height:1.02;text-wrap:balance}
+.cap h1{max-width:13em;font-size:clamp(37px,5.6vw,104px)}
+.cap h2{max-width:14em;font-size:clamp(34px,4.7vw,88px)}
+.cap p{margin-top:clamp(14px,1.5vw,24px);max-width:34em;font-size:clamp(17px,1.4vw,23px);line-height:1.5;letter-spacing:-.01em;color:rgba(250,246,240,.82);text-wrap:balance}
+.cap .now{margin-top:clamp(20px,2.2vw,36px);font-weight:600;color:var(--paper)}.cap .now+.sts{margin-top:clamp(10px,1vw,16px)}
+.sts{display:flex;justify-content:center;gap:clamp(22px,4vw,64px);margin-top:clamp(16px,1.7vw,28px)}
+.sts span{font-size:15px;color:rgba(250,246,240,.74)}
+.sts b{display:block;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:300;font-size:clamp(28px,3vw,54px);line-height:1.1;letter-spacing:-.045em;color:var(--paper)}
+.cue{position:absolute;z-index:2;left:50%;bottom:30px;transform:translateX(-50%);font-size:15px;color:rgba(250,246,240,.72);transition:opacity .4s}.go .cue{opacity:0}
+
+/* after the story: ordinary scrolling, the same lights */
+#world h2,#world h3{font-weight:300;letter-spacing:-.05em;line-height:1.02;text-wrap:balance}
+.up{min-height:74vh;display:grid;align-content:center;justify-items:center;text-align:center;padding:0 22px}
+.up h2{max-width:12em;font-size:clamp(36px,5.6vw,104px)}.up p{margin-top:clamp(16px,1.6vw,26px);max-width:30em;font-size:clamp(17px,1.4vw,23px);line-height:1.5;color:rgba(250,246,240,.82)}
+.who ul{list-style:none;padding:0 clamp(22px,6.6vw,128px)}
+.who li{min-height:84vh;width:min(47vw,860px);display:flex;flex-direction:column;justify-content:center}
+.who h3{font-size:clamp(52px,6.5vw,132px);line-height:.98}.who p{margin-top:clamp(16px,1.7vw,28px);max-width:23em;font-size:clamp(18px,1.6vw,27px);line-height:1.42;letter-spacing:-.012em;color:rgba(250,246,240,.86);text-wrap:pretty}
+.js .who li>*{opacity:.22;transition:opacity .5s}.js .who li.on>*{opacity:1}
+.says{padding:clamp(90px,24vh,260px) clamp(22px,6.6vw,128px)}
+.says p{margin:0 auto;max-width:21em;font-weight:300;font-size:clamp(29px,3.9vw,74px);line-height:1.22;letter-spacing:-.04em;text-wrap:pretty}
+.join{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:0 22px clamp(56px,10vh,120px)}
+.join::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:16%;background:linear-gradient(transparent,#010101)}
+.join h2{font-size:clamp(48px,7.4vw,140px)}.join p{margin:clamp(12px,1.3vw,22px) auto 0;max-width:30em;font-size:clamp(17px,1.4vw,23px);line-height:1.5;color:rgba(250,246,240,.84);text-wrap:balance}
+.join .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:clamp(22px,2.2vw,36px) auto 0;width:max-content;max-width:100%}.join .cta .o{background:rgba(1,1,1,.5)}
+@media (min-width:900px){
+  .cap.l,.cap.r{display:flex;align-items:center;padding:60px clamp(40px,6.6vw,128px) 0}
+  .cap.r{justify-content:flex-end}
+  .cap.l>div,.cap.r>div{width:min(41vw,720px);justify-items:start;text-align:left}
+  .cap.l.t{align-items:flex-start;padding-top:clamp(92px,15vh,170px)}.cap.l.t>div{width:min(60vw,1100px)}
+  .cap.r>div{width:min(39vw,720px);justify-items:end;text-align:right}
+  .cap.l h2,.cap.r h2{font-size:clamp(40px,4.9vw,94px)}.cap.l p,.cap.r p{max-width:25em;text-wrap:pretty}
+}
+@media (prefers-reduced-motion:reduce){.js .who li>*{transition:none}}
+@media (max-width:899px){
+  .who li{width:auto;min-height:100vh;min-height:100svh;justify-content:flex-start;padding-top:13svh}.who p{max-width:19em}.js .who li:not(.on)>*{opacity:0}
+  .story{height:660vh}}

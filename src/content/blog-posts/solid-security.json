@@ -1,10 +1,10 @@
 {
   "slug": "solid-security",
-  "order": 10,
+  "order": 11,
   "title": "Solid Security: What the Binance and Ledger Hacks confirmed",
   "summary": "In five weeks, the two ways most people hold crypto both failed. Here is how Solid is built so that neither failure reaches your money.",
   "mainImage": "/wf/68f4aac4b705f76f177e5f31/6aec6b469fadad0b75c0ae1f_IMG-3D-lock-key-USDC-USDT.png",
-  "ogUrl": "https://www.solid.xyz/solid-security",
+  "ogUrl": "https://www.solid.xyz/post/solid-security",
   "date": "Nov 19, 2026",
   "mainImageAlt": "",
   "mainImageSizes": "100vw",

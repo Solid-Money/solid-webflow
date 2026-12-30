@@ -1,10 +1,10 @@
 {
   "slug": "euro-virtual-account",
-  "order": 13,
+  "order": 14,
   "title": "The EURO Virtual Account: Your Own IBAN, in Solid",
   "summary": "Solid has added the one thing a euro account was missing: an IBAN. What it does, what it costs, and who should open one today.",
   "mainImage": "/wf/68f4aac4b705f76f177e5f31/6ae343b41424428bf4f15b78_6ae3438c4420059d3d1778f1_euro-virtual-account-cover.jpeg",
-  "ogUrl": "https://www.solid.xyz/euro-virtual-account",
+  "ogUrl": "https://www.solid.xyz/post/euro-virtual-account",
   "date": "Nov 19, 2026",
   "mainImageAlt": "EURO Virtual Account, now live in Solid",
   "mainImageSizes": null,
