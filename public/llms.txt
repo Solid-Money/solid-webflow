@@ -49,7 +49,7 @@ Some terms change on 4 January 2027 and 21 January 2027. Both sets are listed be
 | Until 3 January 2027 | 3% on the first $250 a month, then 1% | 4% on the first $2,000 a month, then 1% | 5% on the first $4,000 a month, then 1% |
 | From 4 January 2027 | 2% on the first $250 a month, then 0.5% | 3% on the first $1,250 a month, then 0.5% | 5% on the first $3,000 a month, then 0.5% |
 
-- Each purchase earns cashback on up to $500 of its amount (€500 on euro cards).
+- Each purchase earns cashback on up to $500 of its amount (€500 on euro cards). Members who paid for Prime or Ultra, or locked FUSE for it, before 26 December 2026 are exempt until that subscription renews or that lock ends.
 - Cashback is held for 14 days, then claimed in the app. FUSE pays 100% of the amount. USD, EUR or bitcoin pays 90%.
 
 ## Fees
@@ -69,7 +69,7 @@ Some terms change on 4 January 2027 and 21 January 2027. Both sets are listed be
 
 ## Moving money
 
-- Euro account: cardholders can open an account with their own IBAN and receive SEPA transfers.
+- Euro account: cardholders can open an account with their own IBAN and receive SEPA transfers. Opening one is free.
 - US dollar bank accounts closed on 20 November 2026.
 - Local currency deposits are available in selected countries through a payment partner.
 - Cash-out to local currency depends on country. The app shows the currencies open now.
@@ -94,6 +94,7 @@ Some terms change on 4 January 2027 and 21 January 2027. Both sets are listed be
 - [Prime](https://www.solid.xyz/prime): the middle tier
 - [Ultra](https://www.solid.xyz/ultra): the top tier
 - [Compare tiers](https://www.solid.xyz/compare): Core, Prime and Ultra side by side
+- [Countries](https://www.solid.xyz/countries): the 69 card countries, where Earn works and local currency deposits
 - [Solid Business](https://www.solid.xyz/business): business account pre-order
 - [Solid AI API](https://www.solid.xyz/ai): AI models and prices
 - [Vision](https://www.solid.xyz/vision): where Solid is going

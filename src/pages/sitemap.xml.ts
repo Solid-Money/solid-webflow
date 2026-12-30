@@ -9,6 +9,7 @@ const PAGES = [
   '/vision',
   '/business',
   '/compare',
+  '/countries',
   '/ultra',
   '/prime',
   '/core',

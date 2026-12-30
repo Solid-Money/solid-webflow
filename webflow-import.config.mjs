@@ -4,7 +4,7 @@ export default {
 
   // Static pages, by their Webflow path. Drafts and the style guide are left out.
   pages: [
-    '/', '/vision', '/business', '/compare', '/ultra', '/prime', '/core', '/ai', '/about',
+    '/', '/vision', '/business', '/compare', '/countries', '/ultra', '/prime', '/core', '/ai', '/about',
     '/app', '/refer', '/whats-new', '/blog', '/invite', '/404',
   ],
   notFound: '/404',
@@ -56,6 +56,12 @@ export default {
   ],
 
   replace: [
+    {
+      // Webflow's own Article markup on blog posts. This site writes its own
+      // after the build (scripts/structured-data.mjs).
+      match: /^<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"BlogPosting"/,
+      html: '',
+    },
     {
       // Webflow serves Google Analytics through its "Google tag gateway", from
       // a path on the site itself that only exists on Webflow hosting.
