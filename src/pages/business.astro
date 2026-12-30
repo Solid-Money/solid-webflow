@@ -9,12 +9,12 @@ const wfPage = "6b115051cc6d75ec153f52d1";
 ---
 <Layout wfPage={wfPage} htmlAttrs={{}} bodyAttrs={{}}>
 <Fragment slot="head-2">
-<title>Solid Business: a business account that earns</title>
-<meta content="Solid Business is launching soon: hold your company's dollars, earn on them and give your team Visa cards. Join the waitlist for early access." name="description">
-<meta content="Solid Business: a business account that earns" property="og:title">
-<meta content="Solid Business is launching soon: hold your company's dollars, earn on them and give your team Visa cards. Join the waitlist for early access." property="og:description">
-<meta content="Solid Business: a business account that earns" name="twitter:title">
-<meta content="Solid Business is launching soon: hold your company's dollars, earn on them and give your team Visa cards. Join the waitlist for early access." name="twitter:description">
+<title>Solid Business: pre-order your business account</title>
+<meta content="Pre-order your Solid Business account for $50, a one-time fee, and verify your company. Business accounts launch in Q1 2027." name="description">
+<meta content="Solid Business: pre-order your business account" property="og:title">
+<meta content="Pre-order your Solid Business account for $50, a one-time fee, and verify your company. Business accounts launch in Q1 2027." property="og:description">
+<meta content="Solid Business: pre-order your business account" name="twitter:title">
+<meta content="Pre-order your Solid Business account for $50, a one-time fee, and verify your company. Business accounts launch in Q1 2027." name="twitter:description">
 <meta property="og:type" content="website">
 <meta content="summary_large_image" name="twitter:card">
 </Fragment>
@@ -29,15 +29,83 @@ const wfPage = "6b115051cc6d75ec153f52d1";
 <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-LZ2VP79XBW"></script>
 <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LZ2VP79XBW');</script>
 </Fragment>
-<SiteNav wfPage={wfPage} /><div class="w-embed"><header class="hero">
+<SiteNav wfPage={wfPage} /><div class="w-embed"><style is:inline>
+/* Dec 2026: pre-order additions */
+.hero .copy .po-b{height:calc(62*var(--s));padding:0 calc(28*var(--s));font-size:calc(17*var(--s));margin-top:calc(44*var(--s))}
+.hero .copy>:nth-child(5){transition-delay:.3s}
+.hero small{margin-top:calc(26*var(--s));color:rgba(255,255,255,.62)}
+.po-p{display:flex!important;align-items:baseline;gap:calc(16*var(--s))}
+.po-p s{font-weight:300;font-size:.5em;line-height:1.2;letter-spacing:-.03em;color:rgba(255,255,255,.42);text-decoration-thickness:max(1.5px,.05em)}
+.po-p em{font-style:normal;font-weight:500;font-size:calc(15*var(--s));line-height:1.2;letter-spacing:-.01em;padding:calc(6*var(--s)) calc(13*var(--s));border-radius:999px;background:rgba(92,222,140,.16);color:var(--mint)}
+img.po-f{border-radius:50%}
+.po-h{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:calc(28*var(--s))}
+.po-h small{display:block;font-size:calc(14*var(--s));letter-spacing:-.01em;color:rgba(255,255,255,.6);margin-bottom:calc(6*var(--s))}
+.po-h .po-p{font-weight:300;font-size:calc(88*var(--s));line-height:1;letter-spacing:-.045em}
+.po-h>span{padding:calc(7*var(--s)) calc(14*var(--s));border-radius:999px;background:rgba(255,255,255,.08);font-weight:500;font-size:calc(14*var(--s));line-height:1.2;letter-spacing:-.01em;white-space:nowrap;color:rgba(255,255,255,.9)}
+.po-r{display:flex;justify-content:space-between;align-items:center;gap:12px;height:calc(62*var(--s));border-top:1px solid rgba(255,255,255,.1);font-size:calc(17*var(--s));letter-spacing:-.01em}
+.po-r span{color:rgba(255,255,255,.62)}.po-r b{font-weight:500;white-space:nowrap}.po-r .ok{color:var(--mint)}
+@media (max-width:899px){
+  .hero .copy .po-b{height:54px;padding:0 28px;font-size:16px;margin-top:28px}
+  .hero small{margin-top:16px;font-size:13.5px}
+  .po-p{gap:12px}.po-p em{font-size:13px;padding:5px 11px}
+  .pay .hd{flex-wrap:wrap;height:auto;gap:12px}
+  .po-h{position:relative;padding-bottom:20px}.po-h>span{position:absolute;right:0;top:-4px;font-size:12.5px;padding:5px 11px}
+  .po-h small{font-size:14px;margin-bottom:8px}.po-h .po-p{font-size:min(17vw,72px)}
+  .po-r{height:54px;font-size:15px}
+  .po-s .li{height:auto;min-height:74px;padding:12px 0}.po-s .li div span{white-space:normal}
+}
+</style>
+<header class="hero">
   <div class="copy">
-    <span class="pill"><i></i>Solid Business · Launching soon</span>
-    <h1>A business account<br>that earns.</h1>
-    <p class="sub">Hold your company's dollars, earn on them, and give your team cards that pay you back. Join the waitlist for early access.</p>
-    <form class="wait" data-wait="hero" novalidate><input type="email" name="email" placeholder="Work email" aria-label="Work email" autocomplete="email"><button class="b" type="submit">Join the waitlist</button></form>
+    <span class="pill"><i></i>Solid Business · Pre-orders open</span>
+    <h1>Reserve your<br>business account.</h1>
+    <p class="sub">Pre-order now and verify your company. Business accounts launch in Q1 2027, and yours will be ready.</p>
+    <a class="b po-b" href="https://app.solid.xyz/business?utm_source=website">Pre-order for $50</a>
+    <small>$100, now $50 with the pre-order discount. One-time fee.</small>
   </div>
 </header>
 <main>
+  <section class="box row team flip">
+    <div class="ui appr po-s watch rise">
+      <small>Pre-order</small><b class="po-p">$50<s>$100</s><em>50% off</em></b>
+      <div class="segs"><i></i></div>
+      <p>Pre-order discount. One-time fee.</p>
+      <div class="li" style="--i:1"><i>1</i><div>Pay the pre-order<span>In USDC or soUSD, from your Solid account</span></div><em class="ok">Today</em></div>
+      <div class="li" style="--i:2"><i>2</i><div>Pass company verification (KYB)<span>Right after you pay</span></div><em class="ok">After payment</em></div>
+      <div class="li" style="--i:3"><i>3</i><div>Get in first<span>Accounts launch in Q1 2027</span></div><em>Q1 2027</em></div>
+    </div>
+    <div class="copy w470">
+      <span class="eyebrow rise">Pre-order</span>
+      <h2 class="h2 rise" style="--n:1">Reserve now,<br>get in first</h2>
+      <p class="lead rise" style="--n:2">Pay once, then pass company verification (KYB). Business accounts launch in Q1 2027, and pre-orders are the first we open.</p>
+    </div>
+  </section>
+  <section class="box row">
+    <div class="copy">
+      <span class="eyebrow rise">Move</span>
+      <h2 class="h2 rise" style="--n:1">Pay and<br>get paid</h2>
+      <p class="lead rise" style="--n:2">Receive money from clients and pay suppliers in dollars, euros and local currencies like Brazilian real and Mexican pesos, by bank transfer or in digital dollars.</p>
+    </div>
+    <div class="ui pay watch rise" style="--n:1">
+      <div class="hd"><b>Payments</b><span class="curs"><span><img src="/wf/68380f669498be506ce62c45/6b0ddfed9685f120e3052454_home-v2-l-usdc.webp" alt="">USD</span><span><img src="/wf/68380f669498be506ce62c45/6b0ddfcc901f4d6ad88ea0dc_home-v2-l-eurc.webp" alt="">EUR</span><span><img class="po-f" src="/wf/68380f669498be506ce62c45/6b32193188df3b47b862012a_site26-flag-brl.svg" alt="">BRL</span><span><img class="po-f" src="/wf/68380f669498be506ce62c45/6b321931cd321ef00b5a8227_site26-flag-mxn.svg" alt="">MXN</span><span>+13</span></span></div>
+      <div class="li" style="--i:0"><i class="cur"><img src="/wf/68380f669498be506ce62c45/6b0ddfcc901f4d6ad88ea0dc_home-v2-l-eurc.webp" alt="Euro"></i><div>Northwind Studio<span>Invoice paid · Euro transfer</span></div><em class="in">+€8,240.00</em></div>
+      <div class="li" style="--i:1"><i class="cur"><img src="/wf/68380f669498be506ce62c45/6b0ddfed9685f120e3052454_home-v2-l-usdc.webp" alt="US dollar"></i><div>Acme Supplies<span>Supplier paid · Dollars</span></div><em>−$12,400.00</em></div>
+      <div class="li" style="--i:2"><i class="cur"><img class="po-f" src="/wf/68380f669498be506ce62c45/6b32193188df3b47b862012a_site26-flag-brl.svg" alt="Brazilian real"></i><div>Lumen Design<span>Invoice paid · Brazilian real, Pix</span></div><em class="in">+R$15,200.00</em></div>
+      <div class="li" style="--i:3"><i class="cur"><img src="/wf/68380f669498be506ce62c45/6b0ddfed9685f120e3052454_home-v2-l-usdc.webp" alt="US dollar"></i><div>Harbor Labs<span>Invoice paid · Digital dollars</span></div><em class="in">+$3,100.00</em></div>
+      <div class="li" style="--i:4"><i class="cur"><img class="po-f" src="/wf/68380f669498be506ce62c45/6b321931cd321ef00b5a8227_site26-flag-mxn.svg" alt="Mexican peso"></i><div>Monte Studio<span>Contractor paid · Mexican pesos, SPEI</span></div><em class="in">−MX$38,000.00</em></div>
+      <div class="li" style="--i:5"><i class="cur"><img src="/wf/68380f669498be506ce62c45/6b0ddfcc901f4d6ad88ea0dc_home-v2-l-eurc.webp" alt="Euro"></i><div>Payroll run<span>Euros · Scheduled for Friday</span></div><em>−€21,600.00</em></div>
+    </div>
+  </section>
+  <section class="box row team">
+    <div class="photo watch rise"><img src="/wf/68380f669498be506ce62c45/6b114c2854be258c356b1af9_site26-b-team.webp" alt="" loading="lazy">
+      <div class="chipc"><div><b>Marketing<span>Maya · Virtual</span></b>$2,000 limit</div><div><b>Software<span>Shared · Virtual</span></b>$5,000 limit</div><div><b>Travel<span>Omar · Physical</span></b>$3,000 limit</div></div>
+    </div>
+    <div class="copy">
+      <span class="eyebrow rise">Spend</span>
+      <h2 class="h2 rise" style="--n:1">Cards for the<br>whole team</h2>
+      <p class="lead rise" style="--n:2">Give each person or project its own Visa card, virtual or physical. Set a limit and see every purchase as it happens. Company spending earns cashback.</p>
+    </div>
+  </section>
   <section class="box row">
     <div class="copy">
       <span class="eyebrow rise">Earn</span>
@@ -48,30 +116,6 @@ const wfPage = "6b115051cc6d75ec153f52d1";
     <div class="ui tre watch rise" style="--n:1">
       <small>Earned this year</small><b>$4,912.60</b><small>on an average balance of $176,000</small>
       <svg viewBox="0 0 512 200" preserveAspectRatio="none"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient></defs><path class="ar" d="M0 171C120 164 215 138 300 104C380 72 450 30 512 0V200H0Z" fill="url(#bg1)"></path><path class="ln" d="M0 171C120 164 215 138 300 104C380 72 450 30 512 0" vector-effect="non-scaling-stroke"></path></svg>
-    </div>
-  </section>
-  <section class="box row team">
-    <div class="photo watch rise"><img src="/wf/68380f669498be506ce62c45/6b114c2854be258c356b1af9_site26-b-team.webp" alt="" loading="lazy">
-      <div class="chipc"><div><b>Marketing<span>Maya</span></b>$2,000 limit</div><div><b>Software<span>Shared</span></b>$5,000 limit</div><div><b>Travel<span>Omar</span></b>$3,000 limit</div></div>
-    </div>
-    <div class="copy">
-      <span class="eyebrow rise">Spend</span>
-      <h2 class="h2 rise" style="--n:1">Cards for the<br>whole team</h2>
-      <p class="lead rise" style="--n:2">Give each person or project its own Visa card, set a limit, and see every purchase as it happens. Company spending earns cashback.</p>
-    </div>
-  </section>
-  <section class="box row">
-    <div class="copy">
-      <span class="eyebrow rise">Move</span>
-      <h2 class="h2 rise" style="--n:1">Pay and<br>get paid</h2>
-      <p class="lead rise" style="--n:2">Receive money from clients and pay suppliers from the same balance, by bank transfer or in digital dollars.</p>
-    </div>
-    <div class="ui pay watch rise" style="--n:1">
-      <div class="hd"><b>Payments</b><span class="curs"><span><img src="/wf/68380f669498be506ce62c45/6b0ddfed9685f120e3052454_home-v2-l-usdc.webp" alt="">USD</span><span><img src="/wf/68380f669498be506ce62c45/6b0ddfcc901f4d6ad88ea0dc_home-v2-l-eurc.webp" alt="">EUR</span></span></div>
-      <div class="li" style="--i:0"><i class="cur"><img src="/wf/68380f669498be506ce62c45/6b0ddfcc901f4d6ad88ea0dc_home-v2-l-eurc.webp" alt="Euro"></i><div>Northwind Studio<span>Invoice paid · Euro transfer</span></div><em class="in">+€8,240.00</em></div>
-      <div class="li" style="--i:1"><i class="cur"><img src="/wf/68380f669498be506ce62c45/6b0ddfed9685f120e3052454_home-v2-l-usdc.webp" alt="US dollar"></i><div>Acme Supplies<span>Supplier paid · Dollars</span></div><em>−$12,400.00</em></div>
-      <div class="li" style="--i:2"><i class="cur"><img src="/wf/68380f669498be506ce62c45/6b0ddfed9685f120e3052454_home-v2-l-usdc.webp" alt="US dollar"></i><div>Harbor Labs<span>Invoice paid · Digital dollars</span></div><em class="in">+$3,100.00</em></div>
-      <div class="li" style="--i:3"><i class="cur"><img src="/wf/68380f669498be506ce62c45/6b0ddfcc901f4d6ad88ea0dc_home-v2-l-eurc.webp" alt="Euro"></i><div>Payroll run<span>Euros · Scheduled for Friday</span></div><em>−€21,600.00</em></div>
     </div>
   </section>
   <section class="box row team flip">
@@ -96,20 +140,30 @@ const wfPage = "6b115051cc6d75ec153f52d1";
     <h2 class="h2 rise">Solid Business, at a glance</h2>
     <div class="gl3">
       <div class="rise"><i class="gi"><svg viewBox="0 0 28 28"><path d="M4 21c6-.5 10-3 13-7s5-6.500 7-8"></path><path d="M19 6h5v5"></path></svg></i><h3 class="h3">Earn</h3><p>Variable yield on your balance</p><p>Earnings shown day by day</p><p>Move money back whenever you like</p></div>
-      <div class="rise" style="--n:1"><i class="gi"><svg viewBox="0 0 28 28"><rect x="3.500" y="6.500" width="21" height="15" rx="3.500"></rect><path d="M3.500 11.500h21M7.500 17h4"></path></svg></i><h3 class="h3">Spend</h3><p>Visa cards for your team</p><p>A limit on every card</p><p>Cashback on company spending</p></div>
+      <div class="rise" style="--n:1"><i class="gi"><svg viewBox="0 0 28 28"><rect x="3.500" y="6.500" width="21" height="15" rx="3.500"></rect><path d="M3.500 11.500h21M7.500 17h4"></path></svg></i><h3 class="h3">Spend</h3><p>Virtual and physical Visa cards</p><p>A limit on every card</p><p>Cashback on company spending</p></div>
       <div class="rise" style="--n:2"><i class="gi"><svg viewBox="0 0 28 28"><path d="M5 10h17M18 6l4 4-4 4M23 18H6M10 14l-4 4 4 4"></path></svg></i><h3 class="h3">Move</h3><p>Bank transfers in and out</p><p>Digital dollar payments</p><p>Approvals on large payments</p></div>
     </div>
   </section>
   <section class="box faq">
     <h2 class="h2 rise">A few things<br>to know</h2>
     <div class="qs rise" style="--n:1">
-      <div class="qa open"><button type="button" aria-expanded="true">Who is Solid Business for?<i></i></button><div class="a"><div><p>Companies, freelancers and small teams that want to hold dollars, earn on them and spend with cards.</p></div></div></div>
-      <div class="qa"><button type="button" aria-expanded="false">When does it launch?<i></i></button><div class="a"><div><p>We haven't set a date yet. Join the waitlist and we'll email you when your spot opens.</p></div></div></div>
-      <div class="qa"><button type="button" aria-expanded="false">What will it cost?<i></i></button><div class="a"><div><p>Pricing isn't final yet. Everyone on the waitlist will see it before launch.</p></div></div></div>
-      <div class="qa"><button type="button" aria-expanded="false">Do I need a personal Solid account?<i></i></button><div class="a"><div><p>Not to join the waitlist. We'll explain how business and personal accounts work together before launch.</p></div></div></div>
+      <div class="qa open"><button type="button" aria-expanded="true">What does the pre-order get me?<i></i></button><div class="a"><div><p>A reserved Solid business account. You pay once and verify your company now, and we email you when accounts open.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">When does Solid Business open?<i></i></button><div class="a"><div><p>Business accounts launch in Q1 2027. Pre-orders are the first accounts we open, and we'll email you when yours is ready.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">What if my company isn't approved?<i></i></button><div class="a"><div><p>You can ask support for a refund of your pre-order fee until June 30, 2027.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">How do I pay?<i></i></button><div class="a"><div><p>In USDC or soUSD, from your Solid account. You need a Solid account to pay, and your pre-order continues after you sign in.</p></div></div></div>
     </div>
   </section>
-</main></div><section id="join" class="join"><h2 class="rise">Be first in line.</h2><p class="sub rise">Tell us a little about your company and we'll be in touch when your spot opens.</p><div class="w-form"><form id="wf-form-Business-waitlist" name="wf-form-Business-waitlist" data-name="Business waitlist" method="get" class="form rise" data-wf-page-id="6b115051cc6d75ec153f52d1" data-wf-element-id="40f8f824-6bdd-a1dd-f255-1483bd71c701"><div class="field"><label for="">Work email</label><input class="w-input" autocomplete="email" maxlength="256" name="email" data-name="email" placeholder="you@company.com" type="email" id="bw-email" required></div><div class="field"><label for="">Company name</label><input class="w-input" autocomplete="organization" maxlength="256" name="company" data-name="company" placeholder="Your company" type="text" id="bw-company" required></div><div class="two"><div class="field"><label for="country">Country</label><select id="country" name="country" data-name="country" required data-countries="" class="w-select"><option value="">Select</option></select></div><div class="field"><label for="team">Team size</label><select id="team" name="team" data-name="team" required class="w-select"><option value="">Select</option><option value="Just me">Just me</option><option value="2 to 10">2 to 10</option><option value="11 to 50">11 to 50</option><option value="51 to 200">51 to 200</option><option value="More than 200">More than 200</option></select></div></div><input type="submit" data-wait="Please wait..." class="b w-button" value="Join the waitlist"></form><div class="w-form-done"><div><h3>You're on the list</h3><p>We'll email you when your spot opens.</p></div></div><div class="w-form-fail"><div><p>Something went wrong. Please try again, or email hello@solid.xyz.</p></div></div></div><p class="fine rise">Solid Business isn't live yet. Features and pricing may change before launch. Yield is variable and not guaranteed.</p></section><SiteFooter wfPage={wfPage} /><script is:inline src="/wf/_cf/js/jquery-3.5.1.min.dc5e7f18c8.js" type="text/javascript" crossorigin="anonymous"></script><script is:inline src="/wf/68380f669498be506ce62c45/js/webflow.schunk.f2efb3c5440a81cf.js" type="text/javascript" crossorigin="anonymous"></script><script is:inline src="/wf/68380f669498be506ce62c45/js/webflow.schunk.6e6ea3c19765bcfe.js" type="text/javascript" crossorigin="anonymous"></script><script is:inline src="/wf/68380f669498be506ce62c45/js/webflow.9b210d26.10665c167b8fcace.js" type="text/javascript" crossorigin="anonymous"></script>
+</main>
+<section id="join" class="join">
+  <h2 class="rise">Reserve your spot.</h2>
+  <p class="sub rise">Pay now, then pass company verification. Business accounts launch in Q1 2027.</p>
+  <div class="form po-c rise" style="--n:2">
+    <div class="po-h"><div><small>Pre-order price</small><b class="po-p">$50<s>$100</s><em>50% off</em></b></div><span>One-time fee</span></div>
+    <div class="po-r"><span>Regular price</span><b>$100</b></div><div class="po-r"><span>Pre-order discount</span><b class="ok">−$50</b></div><div class="po-r"><span>Pay with</span><b>USDC or soUSD</b></div><div class="po-r"><span>Company verification (KYB)</span><b>After payment</b></div><div class="po-r"><span>Accounts launch</span><b>Q1 2027</b></div>
+    <a class="b" href="https://app.solid.xyz/business?utm_source=website">Pre-order for $50</a>
+  </div>
+  <p class="fine rise">Solid Business isn't live yet. Features and pricing may change before launch. The pre-order fee reserves your account, it doesn't open it.</p>
+</section></div><SiteFooter wfPage={wfPage} /><script is:inline src="/wf/_cf/js/jquery-3.5.1.min.dc5e7f18c8.js" type="text/javascript" crossorigin="anonymous"></script><script is:inline src="/wf/68380f669498be506ce62c45/js/webflow.schunk.f2efb3c5440a81cf.js" type="text/javascript" crossorigin="anonymous"></script><script is:inline src="/wf/68380f669498be506ce62c45/js/webflow.schunk.656095fc9b9d2a08.js" type="text/javascript" crossorigin="anonymous"></script><script is:inline src="/wf/68380f669498be506ce62c45/js/webflow.9b210d26.10665c167b8fcace.js" type="text/javascript" crossorigin="anonymous"></script>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M9T6M4T6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script is:inline src="/scripts/main.js" defer></script>
