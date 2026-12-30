@@ -1,0 +1,118 @@
+# Solid
+
+> Solid is a non-custodial money app. You hold dollars, euros and crypto in your own smart account, earn variable yield on them, and spend with a virtual Visa card. Solid is a financial technology company, not a bank. It runs on iOS, Android and the web.
+
+Facts checked on 30 December 2026. Fees, rates and card countries change, so the fees article and the countries article linked below take priority over this file.
+
+Some terms change on 4 January 2027 and 21 January 2027. Both sets are listed below with their dates.
+
+## What Solid does
+
+- Earn: deposit USDC or USDT into USD Yield and earn a variable yield. Euro, bitcoin, ether and FUSE yield are also available.
+- Card: a virtual Visa card that works with Apple Pay and Google Pay and pays cashback.
+- Credit: spend against your assets instead of selling them.
+- Tiers: Core is free. Prime and Ultra raise cashback and lower fees.
+- Solid Business: business accounts are open for pre-order and are planned for Q1 2027. They are not live yet.
+- Solid AI API: one API key for AI models from several providers, paid from a Solid account.
+
+## Earn
+
+- Yield is up to 6% APY. The rate is variable and not guaranteed, and the live rate is shown in the app.
+- USD Yield comes from interest paid by borrowers. The vault lends dollars on onchain protocols such as Morpho and Pendle.
+- Solid keeps 10% of the yield earned, never the deposit. The rate shown in the app is already after that fee.
+- There is no lock-up. A withdrawal from Earn can take up to 24 hours, and longer under market stress.
+- Earn is available worldwide and needs no identity check for crypto deposits.
+- Money in Earn is not a bank deposit and is not covered by deposit insurance. Losses are possible.
+
+## Card
+
+- Type: virtual Visa card. No issuance fee and no monthly fee.
+- Issuer: Wirex, under a Visa license. Earlier Solid cards issued through Rain stopped working on 20 November 2026.
+- Availability: residents of 69 countries, including the UK and every EU member state, and countries in Latin America, Africa, Asia, the Middle East and Oceania. An identity check is required.
+- United States: the card is not available to new customers.
+
+## Tiers
+
+| | Core | Prime | Ultra |
+|---|---|---|---|
+| Price per year | Free | $299 | $1,199 |
+| Or lock FUSE for 12 months | - | 250,000 FUSE | 1,000,000 FUSE |
+| Or hold in Earn for 30 days | - | $15,000 | $75,000 |
+
+- These prices apply to members who joined a tier on or after 14 December 2026.
+- FUSE is a digital asset whose price moves. Locked FUSE cannot be withdrawn before its unlock date.
+
+## Cashback
+
+| Period | Core | Prime | Ultra |
+|---|---|---|---|
+| Until 3 January 2027 | 3% on the first $250 a month, then 1% | 4% on the first $2,000 a month, then 1% | 5% on the first $4,000 a month, then 1% |
+| From 4 January 2027 | 2% on the first $250 a month, then 0.5% | 3% on the first $1,250 a month, then 0.5% | 5% on the first $3,000 a month, then 0.5% |
+
+- Each purchase earns cashback on up to $500 of its amount (€500 on euro cards).
+- Cashback is held for 14 days, then claimed in the app. FUSE pays 100% of the amount. USD, EUR or bitcoin pays 90%.
+
+## Fees
+
+| Fee | Core | Prime | Ultra |
+|---|---|---|---|
+| Card issuance and monthly fee | Free | Free | Free |
+| Card payment fee, from 4 January 2027 | 0.5% | 0.5% | Free |
+| FX fee on card purchases converted from dollars | 2% | 0.75% | Free |
+| Swaps | 1% | 0.25% (0.5% from 21 January 2027) | Free |
+| Bank deposits | 0.5% | 0.25% | Free |
+| Bank withdrawals | Free | Free | Free |
+
+- Paying in US dollars from dollars, or in euros from a euro balance, has no FX fee.
+- Crypto deposits: free from Fuse, 0.1% from Ethereum and 0.03% from other supported networks. The minimum is $10.
+- Crypto withdrawals: no Solid fee.
+
+## Moving money
+
+- Euro account: cardholders can open an account with their own IBAN and receive SEPA transfers.
+- US dollar bank accounts closed on 20 November 2026.
+- Local currency deposits are available in selected countries through a payment partner.
+- Cash-out to local currency depends on country. The app shows the currencies open now.
+
+## Credit
+
+- The interest rate is 4% APY, charged only on what you borrow.
+- You can borrow up to 90% of the value of USD Yield or EUR Yield, 60% of bitcoin or ether, and 50% of SOL, AAVE or Zcash.
+- If the value of what backs your loan falls far enough, part of it can be sold to repay the loan, with a penalty of 5% or 7.5%.
+
+## Security and custody
+
+- Solid is non-custodial. Money sits in the user's own smart account, built on Safe, and only the user can approve a payment or withdrawal.
+- Sign-in uses a passkey. There is no password or seed phrase.
+- Cantina reviewed Solid's smart contracts and reported 0 critical findings.
+- Main risks: smart contract bugs or attacks, stablecoins losing their peg, falling yield rates and crypto price moves.
+
+## Pages
+
+- [Home](https://www.solid.xyz/): product overview and common questions
+- [Core](https://www.solid.xyz/core): the free tier
+- [Prime](https://www.solid.xyz/prime): the middle tier
+- [Ultra](https://www.solid.xyz/ultra): the top tier
+- [Compare tiers](https://www.solid.xyz/compare): Core, Prime and Ultra side by side
+- [Solid Business](https://www.solid.xyz/business): business account pre-order
+- [Solid AI API](https://www.solid.xyz/ai): AI models and prices
+- [Vision](https://www.solid.xyz/vision): where Solid is going
+- [Blog](https://www.solid.xyz/blog): product news
+
+## Help center
+
+- [Fees and limits](https://support.solid.xyz/articles/solid-fees-and-limits-the-complete-overview): every fee by tier, with dates
+- [Card countries](https://support.solid.xyz/articles/where-the-solid-card-is-available): where the card is issued
+- [Solid Rewards](https://support.solid.xyz/articles/how-does-solid-rewards-work): tiers and cashback
+- [USD Yield](https://support.solid.xyz/articles/how-does-my-sousd-generate-yield): where the yield comes from
+- [Safety, yield and risk](https://support.solid.xyz/articles/is-my-money-safe-safety-yield-and-risk): custody and risks
+- [Credit](https://support.solid.xyz/articles/credit-on-your-solid-card-spend-without-selling-your-sousd): borrowing limits and liquidation
+- [Audits](https://support.solid.xyz/articles/audits-security-reviews): security reviews
+- [All help articles](https://support.solid.xyz/)
+
+## Optional
+
+- [iOS app](https://apps.apple.com/app/id6758618401)
+- [Android app](https://play.google.com/store/apps/details?id=xyz.solid.android)
+- [X](https://x.com/SolidYield)
+- [Telegram](https://t.me/SolidYield)
