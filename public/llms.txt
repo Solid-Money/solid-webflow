@@ -94,6 +94,7 @@ Some terms change on 4 January 2027 and 21 January 2027. Both sets are listed be
 - [Prime](https://www.solid.xyz/prime): the middle tier
 - [Ultra](https://www.solid.xyz/ultra): the top tier
 - [Compare tiers](https://www.solid.xyz/compare): Core, Prime and Ultra side by side
+- [Fees](https://www.solid.xyz/fees): every fee by tier, limits and how yield is earned
 - [Countries](https://www.solid.xyz/countries): the 69 card countries, where Earn works and local currency deposits
 - [Solid Business](https://www.solid.xyz/business): business account pre-order
 - [Solid AI API](https://www.solid.xyz/ai): AI models and prices

@@ -4,7 +4,7 @@ export default {
 
   // Static pages, by their Webflow path. Drafts and the style guide are left out.
   pages: [
-    '/', '/vision', '/business', '/compare', '/countries', '/ultra', '/prime', '/core', '/ai', '/about',
+    '/', '/vision', '/business', '/compare', '/fees', '/countries', '/ultra', '/prime', '/core', '/ai', '/about',
     '/app', '/refer', '/whats-new', '/blog', '/invite', '/404',
   ],
   notFound: '/404',
